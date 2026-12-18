@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img"><title>Gemelos de plata con iniciales grabadas</title>
+<defs>
+  <linearGradient id="plata" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".35" stop-color="#D5D8DC"/>
+    <stop offset=".55" stop-color="#9EA3AA"/>
+    <stop offset=".75" stop-color="#E6E8EA"/>
+    <stop offset="1" stop-color="#8A8F96"/>
+  </linearGradient>
+  <linearGradient id="plataInt" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#F4F5F6"/>
+    <stop offset="1" stop-color="#A4A9B0"/>
+  </linearGradient>
+  <radialGradient id="fondo" cx=".5" cy=".42" r=".75">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#EDEBE7"/>
+  </radialGradient>
+</defs><rect width="600" height="600" fill="url(#fondo)"/><ellipse cx="300" cy="470" rx="210" ry="16" fill="#000" opacity=".07"/><g transform="rotate(-6 190 290)"><rect x="100" y="200" width="180" height="180" rx="34" fill="url(#plata)" stroke="#8A8F96" stroke-width="2"/><rect x="116" y="216" width="148" height="148" rx="24" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><text x="190" y="318" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-size="86" font-weight="700" fill="#555A61" text-anchor="middle">A</text><rect x="174" y="380" width="32" height="46" rx="8" fill="url(#plataInt)" stroke="#8A8F96"/></g><g transform="rotate(6 410 290)"><rect x="320" y="200" width="180" height="180" rx="34" fill="url(#plata)" stroke="#8A8F96" stroke-width="2"/><rect x="336" y="216" width="148" height="148" rx="24" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><text x="410" y="318" font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-size="86" font-weight="700" fill="#555A61" text-anchor="middle">L</text><rect x="394" y="380" width="32" height="46" rx="8" fill="url(#plataInt)" stroke="#8A8F96"/></g></svg>

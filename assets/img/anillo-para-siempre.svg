@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img"><title>Anillo de plata 925 con fecha grabada en el interior</title>
+<defs>
+  <linearGradient id="plata" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".35" stop-color="#D5D8DC"/>
+    <stop offset=".55" stop-color="#9EA3AA"/>
+    <stop offset=".75" stop-color="#E6E8EA"/>
+    <stop offset="1" stop-color="#8A8F96"/>
+  </linearGradient>
+  <linearGradient id="plataInt" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#F4F5F6"/>
+    <stop offset="1" stop-color="#A4A9B0"/>
+  </linearGradient>
+  <radialGradient id="fondo" cx=".5" cy=".42" r=".75">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#EDEBE7"/>
+  </radialGradient>
+</defs><rect width="600" height="600" fill="url(#fondo)"/><ellipse cx="300" cy="425" rx="190" ry="18" fill="#000" opacity=".07"/><g transform="rotate(0 300 300)"><path fill-rule="evenodd" fill="url(#plata)" stroke="#8A8F96" stroke-width="1.5" d="M 95 300 a 205 140 0 1 0 410 0 a 205 140 0 1 0 -410 0 Z M 133.5 277.6 a 166.5 87.5 0 1 0 333.0 0 a 166.5 87.5 0 1 0 -333.0 0 Z"/><path d="M 133.5 277.6 A 166.5 87.5 0 0 1 466.5 277.6" fill="none" stroke="url(#plataInt)" stroke-width="32" opacity=".9"/><ellipse cx="300" cy="277.6" rx="166.5" ry="87.5" fill="none" stroke="#8A8F96" stroke-width="1.5"/><path id="arco300300205" d="M 147.5 283.6 A 152.5 77.5 0 0 1 452.5 283.6" fill="none"/><text font-family="Cormorant Garamond, Georgia, 'Times New Roman', serif" font-size="25" font-style="italic" fill="#555A61" letter-spacing="2" text-anchor="middle"><textPath href="#arco300300205" startOffset="50%">Para siempre · 14·02·21</textPath></text><path d="M 136.0 363.0 Q 238.5 437.2 341.0 426.0" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity=".8"/></g></svg>
