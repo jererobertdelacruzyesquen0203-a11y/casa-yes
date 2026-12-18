@@ -11,6 +11,12 @@
     <stop offset="0" stop-color="#F4F5F6"/>
     <stop offset="1" stop-color="#A4A9B0"/>
   </linearGradient>
+  <radialGradient id="esfera" cx=".35" cy=".3" r=".75">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".35" stop-color="#E3E5E8"/>
+    <stop offset=".75" stop-color="#A3A8AF"/>
+    <stop offset="1" stop-color="#6F747B"/>
+  </radialGradient>
   <radialGradient id="fondo" cx=".5" cy=".42" r=".75">
     <stop offset="0" stop-color="#FFFFFF"/>
     <stop offset="1" stop-color="#EDEBE7"/>

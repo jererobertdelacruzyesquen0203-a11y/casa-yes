@@ -21,6 +21,12 @@ DEFS = """
     <stop offset="0" stop-color="#F4F5F6"/>
     <stop offset="1" stop-color="#A4A9B0"/>
   </linearGradient>
+  <radialGradient id="esfera" cx=".35" cy=".3" r=".75">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".35" stop-color="#E3E5E8"/>
+    <stop offset=".75" stop-color="#A3A8AF"/>
+    <stop offset="1" stop-color="#6F747B"/>
+  </radialGradient>
   <radialGradient id="fondo" cx=".5" cy=".42" r=".75">
     <stop offset="0" stop-color="#FFFFFF"/>
     <stop offset="1" stop-color="#EDEBE7"/>
@@ -73,21 +79,41 @@ def cadena(d, ancho=5):
 
 
 def filigrana(cx, cy, r, inicial="", grande=False):
-    """Botón charro: cúpula central rodeada de anillos de bolitas (filigrana)."""
-    partes = [f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#plata)" stroke="#8A8F96" stroke-width="2"/>']
+    """Botón charro como el tradicional: disco de filigrana (hilos finos en espiral),
+    corona de bolas grandes de plata, segunda corona de bolas pequeñas y cúpula central."""
     import math
-    for k, (rad, n, br) in enumerate([(r * .9, 28, r * .055), (r * .72, 22, r * .05), (r * .54, 16, r * .045)]):
+    p = [f'<circle cx="{cx}" cy="{cy}" r="{r * .86:.1f}" fill="url(#plataInt)" stroke="#8A8F96" stroke-width="1.2"/>']
+    # hilos de filigrana: anillos de puntitos muy finos
+    for rad in [r * .80, r * .70, r * .60, r * .40, r * .32]:
+        n = int(rad * .42)
         for i in range(n):
-            a = 2 * math.pi * i / n + (k * .12)
-            x, y = cx + rad * math.cos(a), cy + rad * math.sin(a)
-            partes.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{br:.1f}" fill="url(#plataInt)" stroke="#8A8F96" stroke-width=".8"/>')
-        partes.append(f'<circle cx="{cx}" cy="{cy}" r="{rad - br * 1.8:.1f}" fill="none" stroke="#B9BDC2" stroke-width="1.2"/>')
-    partes.append(f'<circle cx="{cx}" cy="{cy}" r="{r * .36:.1f}" fill="url(#plata)" stroke="#8A8F96" stroke-width="1.5"/>')
-    partes.append(f'<circle cx="{cx - r * .1:.1f}" cy="{cy - r * .12:.1f}" r="{r * .12:.1f}" fill="#fff" opacity=".7"/>')
+            a = 2 * math.pi * i / n
+            p.append(f'<circle cx="{cx + rad * math.cos(a):.1f}" cy="{cy + rad * math.sin(a):.1f}" r="{r * .012:.1f}" fill="#7E838A"/>')
+        p.append(f'<circle cx="{cx}" cy="{cy}" r="{rad:.1f}" fill="none" stroke="#9EA3AA" stroke-width="{r * .008:.1f}" stroke-dasharray="{r * .02:.1f} {r * .015:.1f}"/>')
+    # pequeñas volutas (espirales) entre coronas
+    for i in range(12):
+        a = 2 * math.pi * (i + .5) / 12
+        x, y = cx + r * .65 * math.cos(a), cy + r * .65 * math.sin(a)
+        p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * .05:.1f}" fill="none" stroke="#8A8F96" stroke-width="{r * .01:.1f}"/>'
+                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * .025:.1f}" fill="none" stroke="#8A8F96" stroke-width="{r * .008:.1f}"/>')
+    # corona exterior de 12 bolas grandes
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        x, y = cx + r * .83 * math.cos(a), cy + r * .83 * math.sin(a)
+        p.append(f'<circle cx="{x + r * .015:.1f}" cy="{y + r * .02:.1f}" r="{r * .15:.1f}" fill="#000" opacity=".12"/>'
+                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * .145:.1f}" fill="url(#esfera)" stroke="#7E838A" stroke-width="1"/>')
+    # corona interior de 8 bolas medianas
+    for i in range(8):
+        a = 2 * math.pi * (i + .5) / 8
+        x, y = cx + r * .49 * math.cos(a), cy + r * .49 * math.sin(a)
+        p.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r * .085:.1f}" fill="url(#esfera)" stroke="#7E838A" stroke-width="1"/>')
+    # cúpula central
+    p.append(f'<circle cx="{cx + r * .02:.1f}" cy="{cy + r * .03:.1f}" r="{r * .25:.1f}" fill="#000" opacity=".12"/>'
+             f'<circle cx="{cx}" cy="{cy}" r="{r * .24:.1f}" fill="url(#esfera)" stroke="#7E838A" stroke-width="1.2"/>')
     if inicial:
-        partes.append(f'<text x="{cx}" y="{cy + r * .13:.1f}" {SERIF} font-size="{r * .42:.0f}" font-weight="700" '
-                      f'fill="#555A61" text-anchor="middle">{inicial}</text>')
-    return "".join(partes)
+        p.append(f'<text x="{cx}" y="{cy + r * .09:.1f}" {SERIF} font-size="{r * .26:.0f}" font-weight="700" '
+                 f'fill="#4A4F56" opacity=".85" text-anchor="middle">{inicial}</text>')
+    return "".join(p)
 
 
 ilustraciones = {

@@ -93,7 +93,7 @@
       <div class="contenedor heroe__rejilla">
         <div class="heroe__texto">
           <p class="antetitulo">Joyería de plata en Salamanca</p>
-          <h1>Joyas de plata grabadas con tu historia</h1>
+          <h1>Joyas de plata grabadas con <span class="dorado">tu historia</span></h1>
           <p>Anillos, collares y pulseras de plata 925 hechos a mano en Salamanca y personalizados con el nombre, la fecha o la frase que quieras.</p>
           <div class="grupo-botones">
             <a class="boton boton--principal" href="personaliza-tu-joya/">Personaliza tu joya</a>
@@ -107,8 +107,9 @@
         </div>
         <div class="heroe__imagen">
           <!-- La imagen del héroe NO lleva loading="lazy": es lo primero que se ve -->
-          <img src="assets/img/heroe-anillo-grabado.svg" width="800" height="600"
-               alt="Anillo de plata con la frase Di sí a tu historia grabada en el interior">
+          <img src="assets/img/fotos/heroe-modelo-collar.webp" width="1000" height="1250" fetchpriority="high"
+               alt="Mujer con blusa blanca que lleva un collar fino de plata">
+          <p class="heroe__sello"><strong>Grabado incluido</strong>Ves tu texto antes de pedirlo</p>
         </div>
       </div>
     </section>
@@ -152,7 +153,7 @@
 
         <div class="rejilla-productos">
           <article class="tarjeta">
-            <div class="tarjeta__imagen"><img src="assets/img/anillo-para-siempre.svg" width="600" height="600" loading="lazy" alt="Anillo de plata 925 con fecha grabada en el interior"></div>
+            <div class="tarjeta__imagen"><img src="assets/img/fotos/anillo-para-siempre.webp" width="1000" height="1000" loading="lazy" alt="Manos de una pareja; ella lleva un anillo de plata"></div>
             <div class="tarjeta__cuerpo">
               <span class="etiqueta">El más vendido</span>
               <h3 class="tarjeta__nombre"><a href="tienda/anillo-grabado-plata/">Anillo «Para siempre»</a></h3>
@@ -165,7 +166,7 @@
           </article>
 
           <article class="tarjeta">
-            <div class="tarjeta__imagen"><img src="assets/img/collar-con-nombre.svg" width="600" height="600" loading="lazy" alt="Collar de plata con el nombre Lucía"></div>
+            <div class="tarjeta__imagen"><img src="assets/img/fotos/collar-con-nombre.webp" width="1000" height="1000" loading="lazy" alt="Mujer con camisa blanca y un collar fino de plata"></div>
             <div class="tarjeta__cuerpo">
               <h3 class="tarjeta__nombre"><a href="tienda/#collar-con-nombre">Collar con nombre</a></h3>
               <p class="tarjeta__desc">Nombre recortado en plata, cadena de 45 cm. Un regalo que no se repite.</p>
@@ -177,7 +178,7 @@
           </article>
 
           <article class="tarjeta">
-            <div class="tarjeta__imagen"><img src="assets/img/pulsera-nuestra-fecha.svg" width="600" height="600" loading="lazy" alt="Pulsera de plata con chapa grabada con fecha y coordenadas"></div>
+            <div class="tarjeta__imagen"><img src="assets/img/fotos/pulsera-nuestra-fecha.webp" width="1000" height="1000" loading="lazy" alt="Muñeca con una pulsera de plata y una chapa en forma de corazón"></div>
             <div class="tarjeta__cuerpo">
               <h3 class="tarjeta__nombre"><a href="tienda/#pulsera-nuestra-fecha">Pulsera «Nuestra fecha»</a></h3>
               <p class="tarjeta__desc">Chapa de plata con la fecha y las coordenadas del lugar donde empezó todo.</p>
@@ -285,9 +286,13 @@
           <h2 id="titulo-historia">Del taller familiar en Perú a Salamanca</h2>
           <p>Casa Yes nace de un taller familiar de joyería en Perú, donde durante años se trabajaron a mano el oro y la plata.</p>
           <p class="intro">Hoy traemos ese oficio a Salamanca y lo unimos a su joya más querida: el botón charro.</p>
-          <a class="boton boton--secundario" href="nosotros/">Conócenos</a>
+          <blockquote class="historia__cita">«Llevamos la plata en la sangre y la trabajamos a mano para que cada pieza cuente una historia: la tuya.»</blockquote>
+          <p style="margin-top:1.5rem"><a class="boton boton--secundario" href="nosotros/">Conócenos</a></p>
         </div>
-        <blockquote class="historia__cita">«Llevamos la plata en la sangre y la trabajamos a mano para que cada pieza cuente una historia: la tuya.»</blockquote>
+        <div class="historia__foto">
+          <img src="assets/img/fotos/taller-manos.webp" width="1200" height="900" loading="lazy"
+               alt="Manos de un artesano trabajando una pieza de metal en su mesa de taller">
+        </div>
       </div>
     </section>
 
@@ -376,6 +381,7 @@
         </div>
       </div>
       <p class="pie__legal">© <span class="anio">2026</span> Casa Yes · Joyería De la Cruz Yesquén. Empresa ficticia creada para un proyecto de Marketing Digital (CFGS Gestión de Ventas y Espacios Comerciales, IES Venancio Blanco). Dirección, teléfono, precios y opiniones son de ejemplo.</p>
+      <p class="credito-fotos">Fotografías: bancos de imágenes libres <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a> (imágenes ilustrativas, no son productos de Casa Yes). Ilustraciones de las joyas: propias.</p>
     </div>
   </footer>
 
