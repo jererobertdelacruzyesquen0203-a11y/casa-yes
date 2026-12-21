@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu carrito | Casa Yes Joyería Salamanca</title>
+  <meta name="description" content="Revisa tu pedido de joyas de plata personalizadas: grabado, envío o recogida en Salamanca.">
+  <link rel="canonical" href="https://jererobertdelacruzyesquen0203-a11y.github.io/casa-yes/carrito/">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Tu carrito | Casa Yes Joyería Salamanca">
+  <meta property="og:description" content="Revisa tu pedido de joyas de plata personalizadas: grabado, envío o recogida en Salamanca.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/styles.css?v=4">
+</head>
+<body data-base="../">
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <p class="aviso-ficticio">Proyecto de clase · Casa Yes es una empresa ficticia creada con fines educativos</p>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="logo" href="../" aria-label="Casa Yes, ir al inicio">
+        <span class="logo__nombre">CASA YES</span>
+        <span class="logo__sub">Joyería · Salamanca</span>
+      </a>
+
+      <nav id="menu-principal" class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="../tienda/">Tienda</a></li>
+          <li><a href="../personaliza-tu-joya/">Personaliza</a></li>
+          <li><a href="../boton-charro-personalizado/">Botón charro</a></li>
+          <li><a href="../nosotros/">Nosotros</a></li>
+          <li><a href="../contacto/">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="cabecera__acciones">
+        <a class="icono-boton enlace-carrito" href="../carrito/" aria-label="Carrito">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="contador-carrito" hidden>0</span>
+        </a>
+        <button class="icono-boton boton-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="seccion seccion--cabecera">
+      <div class="contenedor">
+        <nav class="migas" aria-label="Estás en"><ol><li><a href="../">Inicio</a></li><li aria-current="page">Carrito</li></ol></nav>
+        <h1>Tu carrito</h1>
+        <p class="aviso-simulado">Tienda de prueba: no se cobra nada ni se envían datos. El pedido es una simulación para el proyecto de clase.</p>
+
+        <div class="carrito" id="carrito">
+          <div class="carrito__lista" id="lista-carrito" aria-live="polite"></div>
+
+          <aside class="resumen" id="resumen" aria-labelledby="titulo-resumen">
+            <h2 id="titulo-resumen">Resumen</h2>
+            <fieldset class="campo opciones opciones--columna">
+              <legend>Entrega</legend>
+              <label><input type="radio" name="entrega" value="recogida" checked> <span>Recogida en tienda (Salamanca) · <strong>Gratis</strong></span></label>
+              <label><input type="radio" name="entrega" value="envio"> <span>Envío a domicilio 24-72 h · <strong>4,95&nbsp;€</strong> <small>(gratis desde 60&nbsp;€)</small></span></label>
+            </fieldset>
+            <dl class="resumen__lineas">
+              <div><dt>Subtotal</dt><dd id="subtotal">0 €</dd></div>
+              <div><dt>Entrega</dt><dd id="coste-entrega">Gratis</dd></div>
+              <div class="resumen__total"><dt>Total</dt><dd id="total">0 €</dd></div>
+            </dl>
+            <p class="ayuda">IVA incluido. Grabado gratis.</p>
+            <button class="boton boton--principal boton--ancho" type="button" id="finalizar">Finalizar pedido</button>
+            <a class="boton boton--secundario boton--ancho" id="pedido-whatsapp" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+            <ul class="garantias garantias--pequenas">
+              <li>Pago seguro (en la tienda real: tarjeta y Bizum)</li>
+              <li>Fabricado a mano en 2-3 días laborables</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="carrito-vacio" id="carrito-vacio" hidden>
+          <p>Tu carrito está vacío.</p>
+          <a class="boton boton--principal" href="../tienda/">Ir a la tienda</a>
+        </div>
+
+        <!-- Ventana de confirmación del pedido de prueba -->
+        <dialog class="dialogo" id="confirmacion" aria-labelledby="titulo-confirmacion">
+          <h2 id="titulo-confirmacion">¡Pedido de prueba recibido!</h2>
+          <p>Número de pedido: <strong id="numero-pedido"></strong></p>
+          <p>En una tienda real, ahora recibirías un correo de confirmación y te avisaríamos por WhatsApp cuando tu joya esté grabada.</p>
+          <p class="ayuda">Es una simulación: no se ha cobrado nada.</p>
+          <div class="grupo-botones">
+            <a class="boton boton--principal" href="../">Volver al inicio</a>
+            <button class="boton boton--secundario" type="button" id="cerrar-confirmacion">Cerrar</button>
+          </div>
+        </dialog>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div>
+          <p class="logo__nombre">CASA YES</p>
+          <p>Joyas de plata 925 hechas a mano y grabadas con tu historia, en Salamanca.</p>
+          <p>Síguenos como <strong>@casayes.joyeria</strong> en TikTok, Instagram y Facebook<br><small>(perfiles de ejemplo)</small></p>
+        </div>
+        <div>
+          <h2>Visítanos</h2>
+          <ul>
+            <li>Calle Ejemplo, 12 · 37001 Salamanca</li>
+            <li>L-V: 10:00-14:00 y 17:00-20:30</li>
+            <li>Sábados: 10:00-14:00</li>
+            <li><a href="../contacto/">Cómo llegar (mapa)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li>Tel.: 900 000 000</li>
+            <li><a href="https://wa.me/?text=Hola%20Casa%20Yes" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li>hola@casayes.example</li>
+            <li><a href="../contacto/">Formulario de contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Información</h2>
+          <ul>
+            <li><a href="../envios-y-devoluciones/">Envíos y devoluciones</a></li>
+            <li><a href="../aviso-legal-y-privacidad/">Aviso legal y privacidad</a></li>
+            <li><a href="../aviso-legal-y-privacidad/#cookies">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="pie__legal">© <span class="anio">2026</span> Casa Yes · Joyería De la Cruz Yesquén. Empresa ficticia creada para un proyecto de Marketing Digital (CFGS Gestión de Ventas y Espacios Comerciales, IES Venancio Blanco). Dirección, teléfono, precios y opiniones son de ejemplo.</p>
+      <p class="credito-fotos">Fotografías de bancos de imágenes libres <a href="https://www.pexels.com/es-es/license/" target="_blank" rel="noopener">Pexels</a> y <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>; botón charro: <a href="https://commons.wikimedia.org/wiki/Category:Bot%C3%B3n_charro" target="_blank" rel="noopener">Wikimedia Commons</a> (dominio público), recortado y retocado. Son imágenes ilustrativas, no productos de Casa Yes.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/products.js?v=4"></script>
+  <script src="../assets/js/main.js?v=4"></script>
+  <script src="../assets/js/carrito.js?v=4"></script>
+</body>
+</html>
