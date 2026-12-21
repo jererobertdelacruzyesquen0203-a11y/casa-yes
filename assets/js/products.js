@@ -47,9 +47,9 @@ const PRODUCTOS = [
     nombre: "Botón charro con inicial",
     tipo: "boton-charro",
     precio: 49,
-    descripcion: "Botón charro de plata, filigrana tradicional, con inicial grabada. En colgante o pendientes.",
+    descripcion: "Botón charro de plata, filigrana tradicional, con inicial grabada. En colgante, pendientes o gemelos.",
     imagen: "fotos/boton-charro-inicial.webp",
-    alt: "Botón charro tradicional de filigrana de plata, pieza real",
+    alt: "Botón charro de filigrana de plata: bola central, cordoncillos y corona de bolas (recreación 3D)",
     url: "boton-charro-personalizado/",
     masVendido: true,
     etiqueta: "Solo en Salamanca"

@@ -221,12 +221,14 @@ pagina(
                 <legend>Metal</legend>
                 <label><input type="radio" name="metal" value="plata" data-extra="0" checked> Plata 925</label>
                 <label><input type="radio" name="metal" value="oro" data-extra="10"> Baño de oro 18 k · +10 €</label>
+                <label><input type="radio" name="metal" value="oroRosa" data-extra="10"> Baño de oro rosa · +10 €</label>
               </fieldset>
 
               <fieldset class="campo opciones">
-                <legend>Acabado</legend>
-                <label><input type="radio" name="acabado" value="pulido" checked> Pulido (brillo)</label>
-                <label><input type="radio" name="acabado" value="mate"> Mate (satinado)</label>
+                <legend>Acabado <span class="opcional">(diamantado: facetas talladas que destellan)</span></legend>
+                <label><input type="radio" name="acabado" value="pulido" data-extra="0" checked> Pulido (brillo)</label>
+                <label><input type="radio" name="acabado" value="mate" data-extra="0"> Mate (satinado)</label>
+                <label><input type="radio" name="acabado" value="diamantado" data-extra="8"> Diamantado · +8 €</label>
               </fieldset>
 
               <div class="campo">
@@ -436,7 +438,7 @@ pagina(
         <div class="ficha">
           <div class="ficha__galeria charro-vista">
             <img class="ficha__foto" src="assets/img/fotos/boton-charro-inicial.webp?v={VERSION}" width="1000" height="1000"
-                 alt="Botón charro tradicional de filigrana de plata, pieza real">
+                 alt="Botón charro de filigrana de plata: bola central, cordoncillos y corona de bolas (recreación 3D)">
             <span class="charro-vista__inicial" id="inicial-vista" aria-hidden="true">J</span>
           </div>
           <div class="ficha__info">
@@ -609,7 +611,7 @@ pagina(
         <ul>
           <li>Fotografías de joyas y del taller: <a href="https://www.pexels.com/es-es/license/" target="_blank" rel="noopener">Pexels</a> (licencia libre).</li>
           <li>Fotografías de modelos y alianzas: <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a> (licencia libre).</li>
-          <li>Botón charro: <a href="https://commons.wikimedia.org/wiki/Category:Bot%C3%B3n_charro" target="_blank" rel="noopener">Wikimedia Commons</a> (dominio público), recortado y retocado.</li>
+          <li>Botón charro: recreación 3D propia hecha con three.js a partir del diseño tradicional salmantino (herramienta <code>herramientas/render-boton-charro.html</code> del repositorio).</li>
           <li>Son imágenes ilustrativas: no son productos de Casa Yes.</li>
         </ul>
       </div>

@@ -25,10 +25,13 @@ const SEGMENTOS = 256;        // cuantos más, más redondo
 
 /* ---------- Colores y acabados ---------- */
 const METALES = {
-  plata: { color: 0xE9EBEE, nombre: "Plata 925" },
-  oro:   { color: 0xF3C978, nombre: "Plata con baño de oro" }
+  plata:   { color: 0xE9EBEE, nombre: "Plata 925" },
+  oro:     { color: 0xF3C978, nombre: "Plata con baño de oro 18 k" },
+  oroRosa: { color: 0xEFB7A0, nombre: "Plata con baño de oro rosa" }   // el oro rosa lleva cobre: tono rosado
 };
-const ACABADOS = { pulido: 0.1, mate: 0.32 };   // rugosidad: 0 = espejo, 1 = muy mate
+// Rugosidad: 0 = espejo, 1 = muy mate. El diamantado es el más brillante:
+// son pequeñas facetas talladas que reflejan la luz como un diamante.
+const ACABADOS = { pulido: 0.1, mate: 0.32, diamantado: 0.05 };
 const LETRAS = {
   clasica: "600 {t}px 'Cormorant Garamond', Georgia, serif",
   manuscrita: "{t}px 'Segoe Script', 'Brush Script MT', 'Dancing Script', cursive",
@@ -97,36 +100,100 @@ function iniciar() {
   /* ---------- Textura del grabado ----------
      Se dibuja el texto en un lienzo (canvas) del tamaño de la
      superficie desenrollada del anillo: largo = circunferencia. */
-  function texturaGrabado(texto, letra, radio, alto, espejo) {
-    const ancho = 4096;
-    const altoPx = Math.max(64, Math.round(ancho * alto / (2 * Math.PI * radio)));
-    const lienzo = document.createElement("canvas");
-    lienzo.width = ancho; lienzo.height = altoPx;
-    const c = lienzo.getContext("2d");
-    c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, ancho, altoPx);
-    if (texto) {
-      // Tamaño de letra: como mucho el 55 % del ancho del anillo y que el texto
-      // no ocupe más de una cuarta parte de la vuelta (para que se lea de frente)
-      let tam = Math.round(altoPx * 0.55);
-      c.font = LETRAS[letra].replace("{t}", tam);
-      const maximo = ancho * 0.24;
-      const medida = c.measureText(texto).width;
-      if (medida > maximo) { tam = Math.floor(tam * maximo / medida); c.font = LETRAS[letra].replace("{t}", tam); }
-      c.textAlign = "center"; c.textBaseline = "middle";
-      c.fillStyle = "#6A6A6A";
-      if (espejo) { c.translate(ancho, 0); c.scale(-1, 1); }   // por dentro se lee desde el otro lado
-      c.fillText(texto, ancho / 2, altoPx * 0.54);
-    }
-    const t = new THREE.CanvasTexture(lienzo);
-    t.colorSpace = THREE.SRGBColorSpace;
+  const ANCHO_TEX = 4096;
+  function lienzo(altoPx) {
+    const l = document.createElement("canvas");
+    l.width = ANCHO_TEX; l.height = altoPx;
+    return l;
+  }
+  function textura(l, color) {
+    const t = new THREE.CanvasTexture(l);
+    if (color) t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     return t;
+  }
+  // Prepara la letra: como mucho el 55 % del ancho del anillo y que el texto
+  // no ocupe más de una cuarta parte de la vuelta (para que se lea de frente)
+  function prepararLetra(c, texto, letra, altoPx) {
+    let tam = Math.round(altoPx * 0.55);
+    c.font = LETRAS[letra].replace("{t}", tam);
+    const maximo = ANCHO_TEX * 0.24;
+    const medida = c.measureText(texto).width;
+    if (medida > maximo) { tam = Math.floor(tam * maximo / medida); c.font = LETRAS[letra].replace("{t}", tam); }
+    c.textAlign = "center"; c.textBaseline = "middle";
+    return Math.min(medida, maximo);
+  }
+  function escribir(c, texto, altoPx, espejo) {
+    c.save();
+    c.fillStyle = "#6A6A6A";
+    if (espejo) { c.translate(ANCHO_TEX, 0); c.scale(-1, 1); }   // por dentro se lee desde el otro lado
+    c.fillText(texto, ANCHO_TEX / 2, altoPx * 0.54);
+    c.restore();
+  }
+
+  /* Grabado liso (cara interior, o exterior pulida/mate):
+     la misma imagen sirve de color y de relieve. */
+  function texturaGrabado(texto, letra, radio, alto, espejo) {
+    const altoPx = Math.max(64, Math.round(ANCHO_TEX * alto / (2 * Math.PI * radio)));
+    const l = lienzo(altoPx), c = l.getContext("2d");
+    c.fillStyle = "#FFFFFF"; c.fillRect(0, 0, ANCHO_TEX, altoPx);
+    if (texto) { prepararLetra(c, texto, letra, altoPx); escribir(c, texto, altoPx, espejo); }
+    const t = textura(l, true);
+    return { color: t, relieve: t };
+  }
+
+  /* Cara exterior DIAMANTADA: una red de pequeñas pirámides (facetas).
+     - Imagen de relieve: altura de cada faceta (blanco = arriba).
+     - Imagen de color: cada faceta con un brillo un poco distinto, para que destelle.
+     Si hay texto por fuera, se deja una "placa" pulida en el centro para grabarlo. */
+  function texturaDiamantada(texto, letra, alto) {
+    const altoPx = Math.max(64, Math.round(ANCHO_TEX * alto / (2 * Math.PI * RADIO_EXTERIOR)));
+    const pxPorMm = ANCHO_TEX / (2 * Math.PI * RADIO_EXTERIOR);
+    const columnas = Math.round(ANCHO_TEX / (0.9 * pxPorMm));   // facetas de ~0,9 mm
+    const filas = Math.max(2, Math.round(altoPx / (0.9 * pxPorMm)));
+    const sx = ANCHO_TEX / columnas, sy = altoPx / filas;
+
+    const lr = lienzo(altoPx), lc = lienzo(altoPx);
+    const cr = lr.getContext("2d"), cc = lc.getContext("2d");
+    const dr = cr.createImageData(ANCHO_TEX, altoPx), dc = cc.createImageData(ANCHO_TEX, altoPx);
+    const BRILLO = [255, 228, 246, 214];                 // las 4 caras de cada pirámide
+    for (let y = 0; y < altoPx; y++) {
+      const fy = ((y % sy) / sy) * 2 - 1, fila = Math.floor(y / sy);
+      for (let x = 0; x < ANCHO_TEX; x++) {
+        const fx = ((x % sx) / sx) * 2 - 1;
+        const ax = Math.abs(fx), ay = Math.abs(fy);
+        const altura = 1 - Math.max(ax, ay);               // pirámide: 4 caras planas
+        const cara = ax > ay ? (fx > 0 ? 0 : 1) : (fy > 0 ? 2 : 3);
+        const azar = ((Math.floor(x / sx) * 73856093) ^ (fila * 19349663)) & 15;   // variación por faceta
+        const i = (y * ANCHO_TEX + x) * 4;
+        const h = 70 + 185 * altura;
+        dr.data[i] = dr.data[i + 1] = dr.data[i + 2] = h; dr.data[i + 3] = 255;
+        const b = Math.min(255, BRILLO[cara] - azar);
+        dc.data[i] = dc.data[i + 1] = dc.data[i + 2] = b; dc.data[i + 3] = 255;
+      }
+    }
+    cr.putImageData(dr, 0, 0); cc.putImageData(dc, 0, 0);
+
+    if (texto) {
+      const medida = prepararLetra(cr, texto, letra, altoPx);
+      prepararLetra(cc, texto, letra, altoPx);
+      const margen = altoPx * 0.45, w = medida + 2 * margen, x0 = (ANCHO_TEX - w) / 2;
+      [cr, cc].forEach((c) => {                            // placa pulida con un filete alrededor
+        c.fillStyle = "#FFFFFF"; c.fillRect(x0, 0, w, altoPx);
+        c.strokeStyle = "#9A9A9A"; c.lineWidth = 4; c.strokeRect(x0 + 2, -4, w - 4, altoPx + 8);
+        escribir(c, texto, altoPx, false);
+      });
+    }
+    return { color: textura(lc, true), relieve: textura(lr, false) };
   }
 
   /* ---------- Construir el anillo ----------
      4 piezas: cara exterior, cara interior y dos cantos redondeados. */
   function construir(o) {
-    anillo.children.forEach((m) => { m.geometry.dispose(); if (m.material !== metalCanto) { m.material.map?.dispose(); m.material.dispose(); } });
+    anillo.children.forEach((m) => {
+      m.geometry.dispose();
+      if (m.material !== metalCanto) { m.material.map?.dispose(); m.material.bumpMap?.dispose(); m.material.dispose(); }
+    });
     anillo.clear();
 
     const alto = o.ancho;                 // ancho del anillo en mm (3, 4 o 6)
@@ -139,9 +206,12 @@ function iniciar() {
 
     // Cara exterior (el texto mira hacia la cámara: thetaStart = PI)
     const matFuera = metal.clone();
-    if (fuera && texto) {
+    if (o.acabado === "diamantado") {
+      const tx = texturaDiamantada(fuera ? texto : "", o.letra, recta);
+      matFuera.map = tx.color; matFuera.bumpMap = tx.relieve; matFuera.bumpScale = -2.2;
+    } else if (fuera && texto) {
       const tx = texturaGrabado(texto, o.letra, RADIO_EXTERIOR, recta, false);
-      matFuera.map = tx; matFuera.bumpMap = tx; matFuera.bumpScale = -2.2;
+      matFuera.map = tx.color; matFuera.bumpMap = tx.relieve; matFuera.bumpScale = -2.2;
     }
     const exterior = new THREE.Mesh(new THREE.CylinderGeometry(RADIO_EXTERIOR, RADIO_EXTERIOR, recta, SEGMENTOS, 1, true, Math.PI, Math.PI * 2), matFuera);
 
@@ -150,7 +220,7 @@ function iniciar() {
     matDentro.side = THREE.BackSide;
     if (!fuera && texto) {
       const tx = texturaGrabado(texto, o.letra, RADIO_INTERIOR, recta, true);
-      matDentro.map = tx; matDentro.bumpMap = tx; matDentro.bumpScale = 2.2;
+      matDentro.map = tx.color; matDentro.bumpMap = tx.relieve; matDentro.bumpScale = 2.2;
     }
     const interior = new THREE.Mesh(new THREE.CylinderGeometry(RADIO_INTERIOR, RADIO_INTERIOR, recta, SEGMENTOS, 1, true), matDentro);
 
@@ -196,11 +266,12 @@ function iniciar() {
   let ultima = "";
   function actualizar(e) {
     const o = opciones();
-    const clave = [o.texto, o.letra, o.lado, o.ancho].join("|");
+    const clave = [o.texto, o.letra, o.lado, o.ancho, o.acabado === "diamantado"].join("|");
     if (clave !== ultima) { construir(o); ultima = clave; }
     aplicarMetal(o);
     // Si cambia el texto, la letra o el lado, giramos la cámara para que se vea el grabado
     const campo = e?.target?.name;
+    if (campo === "acabado" && o.acabado === "diamantado") { controles.autoRotate = false; irA("fuera"); }
     if (campo === "grabado" || campo === "letra" || campo === "lado") {
       controles.autoRotate = false;
       irA(o.lado);

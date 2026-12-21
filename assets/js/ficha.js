@@ -16,12 +16,12 @@ const enlaceWhatsapp = document.getElementById("whatsappFicha");
 const precioTexto = document.getElementById("precio-anillo");
 const botonAnillo = document.getElementById("boton-anillo");
 const PRECIO_BASE = 45;
-const NOMBRE_METAL = { plata: "plata 925", oro: "baño de oro 18 k" };
+const NOMBRE_METAL = { plata: "plata 925", oro: "baño de oro 18 k", oroRosa: "baño de oro rosa" };
 
-/* Precio = base + extras (6 mm: +6 €, baño de oro: +10 €) */
+/* Precio = base + extras (6 mm: +6 €, baño de oro u oro rosa: +10 €, diamantado: +8 €) */
 function precioActual() {
   const extra = (n) => Number(formulario.querySelector(`input[name="${n}"]:checked`)?.dataset.extra || 0);
-  return PRECIO_BASE + extra("ancho") + extra("metal");
+  return PRECIO_BASE + extra("ancho") + extra("metal") + extra("acabado");
 }
 
 // Tipos de letra disponibles para el grabado
