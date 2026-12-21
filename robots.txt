@@ -1,0 +1,6 @@
+# Empresa ficticia (proyecto de clase): no queremos aparecer en Google.
+# En una tienda real sería "Allow: /" y se dejaría rastrear todo menos el carrito.
+User-agent: *
+Disallow: /carrito/
+
+Sitemap: https://jererobertdelacruzyesquen0203-a11y.github.io/casa-yes/sitemap.xml
