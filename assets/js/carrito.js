@@ -28,6 +28,8 @@ function pintarCarrito() {
     if (item.letra) detalles.push(`letra ${NOMBRE_LETRA[item.letra] || item.letra}`);
     if (item.lado) detalles.push(item.lado === "dentro" ? "por dentro" : "por fuera");
     if (item.talla) detalles.push(`talla ${item.talla}`);
+    if (item.inicial) detalles.push(`Inicial: ${item.inicial}`);
+    if (item.formato) detalles.push(item.formato);
     return `
       <article class="linea-carrito">
         <img src="${BASE}assets/img/${p.imagen}?v=3" width="96" height="96" alt="">
@@ -35,7 +37,7 @@ function pintarCarrito() {
           <h3>${p.nombre}</h3>
           <p>${detalles.length ? detalles.join(" · ") : "Sin grabado (puedes indicarlo al recoger o por WhatsApp)"}</p>
         </div>
-        <p class="linea-carrito__precio">${euros(p.precio)}</p>
+        <p class="linea-carrito__precio">${euros(item.precio || p.precio)}</p>
         <button class="quitar" type="button" data-quitar="${i}" aria-label="Quitar ${p.nombre} del carrito">Quitar</button>
       </article>`;
   }).join("");
@@ -47,7 +49,7 @@ function calcularTotal() {
   const carrito = leerCarrito();
   const subtotal = carrito.reduce((suma, item) => {
     const p = PRODUCTOS.find((x) => x.id === item.id);
-    return suma + (p ? p.precio : 0);
+    return suma + (item.precio || (p ? p.precio : 0));
   }, 0);
   const conEnvio = document.querySelector('input[name="entrega"]:checked').value === "envio";
   const entrega = conEnvio && subtotal < ENVIO_GRATIS_DESDE ? ENVIO : 0;
