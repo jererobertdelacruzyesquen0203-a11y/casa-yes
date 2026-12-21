@@ -29,7 +29,7 @@ def rutas(html, prefijo):
     return re.sub(r'(href|src)="([^"]*)"', cambiar, html)
 
 
-def pagina(carpeta, titulo, descripcion, cuerpo, seccion_menu=None, scripts=(), barra_movil=True):
+def pagina(carpeta, titulo, descripcion, cuerpo, seccion_menu=None, scripts=(), barra_movil=True, modulos=()):
     nivel = carpeta.count("/") + 1
     prefijo = "../" * nivel
     cab = CABECERA
@@ -37,6 +37,12 @@ def pagina(carpeta, titulo, descripcion, cuerpo, seccion_menu=None, scripts=(), 
         cab = cab.replace(f'<a href="{seccion_menu}">', f'<a href="{seccion_menu}" aria-current="page">', 1)
     pie = PIE if barra_movil else PIE[:PIE.index('  <!-- Botón fijo en el móvil')]
     extra = "".join(f'  <script src="{s}?v={VERSION}"></script>\n' for s in scripts)
+    if modulos:
+        # importmap: le dice al navegador dónde está la librería 3D (copiada en la propia web)
+        extra += ('  <script type="importmap">{"imports": {'
+                  f'"three": "{prefijo}assets/js/vendor/three.module.min.js", '
+                  f'"three/addons/": "{prefijo}assets/js/vendor/addons/"' '}}</script>\n')
+        extra += "".join(f'  <script type="module" src="{m}?v={VERSION}"></script>\n' for m in modulos)
     html = f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -138,15 +144,25 @@ pagina(
         {migas(("Inicio", "./"), ("Tienda", "tienda/"), ("Anillo «Para siempre»", None))}
         <div class="ficha">
           <div class="ficha__galeria">
-            <img class="ficha__foto" src="assets/img/fotos/anillo-para-siempre.webp?v={VERSION}" width="1000" height="1000"
-                 alt="Anillo ancho de plata con una frase grabada, puesto en el pulgar">
+            <!-- CONFIGURADOR 3D: el anillo se dibuja aquí con three.js -->
+            <div class="visor-3d" id="visor3d">
+              <img class="ficha__foto visor-3d__foto" src="assets/img/fotos/anillo-para-siempre.webp?v={VERSION}" width="1000" height="1000"
+                   alt="Anillo ancho de plata con una frase grabada, puesto en el pulgar">
+              <span class="visor-3d__chip" aria-hidden="true">3D · arrastra para girar</span>
+              <div class="visor-3d__botones">
+                <button class="visor-3d__boton" type="button" id="vista-reset">Girar</button>
+                <button class="visor-3d__boton" type="button" id="vista-foto">Guardar foto</button>
+                <button class="visor-3d__boton" type="button" id="ver-foto" aria-pressed="false">Ver foto real</button>
+              </div>
+            </div>
+            <p class="visor-3d__nota">Diseño 3D orientativo. La foto real es ilustrativa.</p>
           </div>
 
           <div class="ficha__info">
             <span class="etiqueta">El más vendido</span>
             <h1 class="ficha__titulo">Anillo «Para siempre»</h1>
-            <p class="ficha__precio">45 € <small>IVA incluido · grabado gratis</small></p>
-            <p>Anillo de plata de ley 925, de 4 mm de ancho, pulido a mano. Grabamos por dentro o por fuera el nombre, la fecha o la frase que tú elijas.</p>
+            <p class="ficha__precio"><span id="precio-anillo">45 €</span> <small>IVA incluido · grabado gratis</small></p>
+            <p>Anillo de plata de ley 925, de 3, 4 o 6 mm de ancho, pulido a mano. Grabamos por dentro o por fuera el nombre, la fecha o la frase que tú elijas.</p>
 
             <form class="configurador" id="configurador" novalidate>
               <!-- VISTA PREVIA DEL GRABADO: se actualiza mientras escribes -->
@@ -194,6 +210,25 @@ pagina(
                 <label><input type="radio" name="lado" value="fuera"> Por fuera</label>
               </fieldset>
 
+              <fieldset class="campo opciones">
+                <legend>Ancho del anillo</legend>
+                <label><input type="radio" name="ancho" value="3" data-extra="0"> 3 mm</label>
+                <label><input type="radio" name="ancho" value="4" data-extra="0" checked> 4 mm</label>
+                <label><input type="radio" name="ancho" value="6" data-extra="6"> 6 mm · +6 €</label>
+              </fieldset>
+
+              <fieldset class="campo opciones">
+                <legend>Metal</legend>
+                <label><input type="radio" name="metal" value="plata" data-extra="0" checked> Plata 925</label>
+                <label><input type="radio" name="metal" value="oro" data-extra="10"> Baño de oro 18 k · +10 €</label>
+              </fieldset>
+
+              <fieldset class="campo opciones">
+                <legend>Acabado</legend>
+                <label><input type="radio" name="acabado" value="pulido" checked> Pulido (brillo)</label>
+                <label><input type="radio" name="acabado" value="mate"> Mate (satinado)</label>
+              </fieldset>
+
               <div class="campo">
                 <label for="talla">Talla</label>
                 <select id="talla" name="talla">
@@ -206,7 +241,7 @@ pagina(
                 <p class="error" id="errorTalla" hidden>Elige una talla para continuar.</p>
               </div>
 
-              <button class="boton boton--principal boton--ancho" type="submit">Añadir al carrito · 45 €</button>
+              <button class="boton boton--principal boton--ancho" type="submit" id="boton-anillo">Añadir al carrito · 45 €</button>
               <a class="boton boton--secundario boton--ancho" id="whatsappFicha" href="https://wa.me/?text=Hola%20Casa%20Yes" target="_blank" rel="noopener">Consultar por WhatsApp</a>
             </form>
 
@@ -248,6 +283,7 @@ pagina(
     </script>""",
     seccion_menu="tienda/",
     scripts=["assets/js/ficha.js"],
+    modulos=["assets/js/anillo3d.js"],
     barra_movil=False,
 )
 

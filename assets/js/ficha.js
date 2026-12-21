@@ -13,6 +13,16 @@ const notaLado = document.getElementById("notaLado");
 const talla = document.getElementById("talla");
 const errorTalla = document.getElementById("errorTalla");
 const enlaceWhatsapp = document.getElementById("whatsappFicha");
+const precioTexto = document.getElementById("precio-anillo");
+const botonAnillo = document.getElementById("boton-anillo");
+const PRECIO_BASE = 45;
+const NOMBRE_METAL = { plata: "plata 925", oro: "baño de oro 18 k" };
+
+/* Precio = base + extras (6 mm: +6 €, baño de oro: +10 €) */
+function precioActual() {
+  const extra = (n) => Number(formulario.querySelector(`input[name="${n}"]:checked`)?.dataset.extra || 0);
+  return PRECIO_BASE + extra("ancho") + extra("metal");
+}
 
 // Tipos de letra disponibles para el grabado
 const LETRAS = {
@@ -42,7 +52,12 @@ function actualizarVistaPrevia() {
     : "Grabado por fuera: se ve al llevarlo puesto.";
   cuenta.textContent = `${campoTexto.value.length} / 20 caracteres`;
 
-  const mensaje = `Hola Casa Yes, me interesa el Anillo «Para siempre» con el grabado "${texto}" (${valor("letra")}, ${lado})${talla.value ? `, talla ${talla.value}` : ""}.`;
+  const precio = precioActual();
+  precioTexto.textContent = euros(precio);
+  botonAnillo.textContent = `Añadir al carrito · ${euros(precio)}`;
+
+  const mensaje = `Hola Casa Yes, me interesa el Anillo «Para siempre» con el grabado "${texto}" (${valor("letra")}, ${lado}), ` +
+    `${valor("ancho")} mm, ${NOMBRE_METAL[valor("metal")]}, acabado ${valor("acabado")}${talla.value ? `, talla ${talla.value}` : ""}. Precio: ${euros(precio)}.`;
   enlaceWhatsapp.href = "https://wa.me/?text=" + encodeURIComponent(mensaje);
 }
 
@@ -63,7 +78,11 @@ formulario.addEventListener("submit", (e) => {
     grabado: campoTexto.value.trim(),
     letra: valor("letra"),
     lado: valor("lado"),
-    talla: talla.value
+    talla: talla.value,
+    ancho: valor("ancho"),
+    metal: valor("metal"),
+    acabado: valor("acabado"),
+    precio: precioActual()
   });
 });
 
@@ -74,3 +93,14 @@ document.getElementById("relacionados").innerHTML =
   PRODUCTOS.filter((p) => p.id !== ID_PRODUCTO).slice(0, 4).map(crearTarjeta).join("");
 
 actualizarVistaPrevia();
+
+/* Botón "Ver foto real": cambia entre el diseño 3D y la foto */
+const botonFoto = document.getElementById("ver-foto");
+if (botonFoto) {
+  botonFoto.addEventListener("click", () => {
+    const visor = document.getElementById("visor3d");
+    const foto = visor.classList.toggle("ver-foto");
+    botonFoto.setAttribute("aria-pressed", foto);
+    botonFoto.textContent = foto ? "Ver en 3D" : "Ver foto real";
+  });
+}

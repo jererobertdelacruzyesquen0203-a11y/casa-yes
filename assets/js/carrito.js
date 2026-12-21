@@ -28,6 +28,9 @@ function pintarCarrito() {
     if (item.letra) detalles.push(`letra ${NOMBRE_LETRA[item.letra] || item.letra}`);
     if (item.lado) detalles.push(item.lado === "dentro" ? "por dentro" : "por fuera");
     if (item.talla) detalles.push(`talla ${item.talla}`);
+    if (item.ancho) detalles.push(`${item.ancho} mm`);
+    if (item.metal) detalles.push(item.metal === "oro" ? "baño de oro 18 k" : "plata 925");
+    if (item.acabado) detalles.push(item.acabado);
     if (item.inicial) detalles.push(`Inicial: ${item.inicial}`);
     if (item.formato) detalles.push(item.formato);
     return `

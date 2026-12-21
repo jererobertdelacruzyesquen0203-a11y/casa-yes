@@ -545,3 +545,38 @@ textarea { resize: vertical; }
   .dos-columnas { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
   .pasos--cinco { grid-template-columns: repeat(5, 1fr); }
 }
+
+/* ---------- Configurador 3D del anillo ---------- */
+.visor-3d {
+  position: relative; aspect-ratio: 1 / 1; border-radius: 24px; overflow: hidden; touch-action: none;
+  background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #F4F2ED 55%, #E6E3DC 100%);
+}
+.visor-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; cursor: grab; }
+.visor-3d canvas:active { cursor: grabbing; }
+.visor-3d__foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.visor-3d__chip, .visor-3d__botones { display: none; }
+/* Cuando el 3D está listo: se ve el anillo y se oculta la foto */
+.visor-3d.listo canvas { display: block; }
+.visor-3d.listo .visor-3d__foto { opacity: 0; pointer-events: none; transition: opacity .3s; }
+.visor-3d.listo.ver-foto .visor-3d__foto { opacity: 1; pointer-events: auto; }
+.visor-3d.listo .visor-3d__chip {
+  display: block; position: absolute; top: 14px; left: 14px; padding: .35rem .8rem; border-radius: 999px;
+  font-size: .78rem; letter-spacing: .06em; color: #5A4520; background: rgba(255, 249, 236, .9); border: 1px solid #EAD9B5;
+}
+.visor-3d.listo .visor-3d__botones { display: flex; flex-wrap: wrap; gap: .4rem; position: absolute; left: 12px; right: 12px; bottom: 12px; justify-content: center; }
+.visor-3d__boton {
+  min-height: 44px; padding: .4rem .9rem; border-radius: 999px; cursor: pointer;
+  font: 500 .86rem var(--texto); color: var(--tinta); background: rgba(255, 255, 255, .92); border: 1px solid #D5D8DD;
+}
+.visor-3d__boton:hover { border-color: #B8904F; }
+.visor-3d__nota { font-size: .8rem; color: var(--gris-texto); text-align: center; margin: .5rem 0 0; }
+.ficha__galeria:has(.visor-3d) { border: 0; background: none; overflow: visible; }
+/* Con 3D, el dibujo plano del formulario ya no hace falta (se queda solo la nota) */
+.vista-previa.con-3d { background: none; border: 0; padding: 0; text-align: left; }
+.vista-previa.con-3d .vista-previa__svg, .vista-previa.con-3d .vista-previa__titulo { display: none; }
+/* En el móvil el visor se queda arriba mientras eliges las opciones */
+@media (max-width: 1023px) {
+  .ficha__galeria:has(.visor-3d.listo) { position: sticky; top: 68px; z-index: 5; background: var(--hueso); padding-bottom: .4rem; }
+  .visor-3d.listo { aspect-ratio: auto; height: min(46vh, 380px); }
+  .visor-3d.listo .visor-3d__foto { object-fit: contain; }
+}
