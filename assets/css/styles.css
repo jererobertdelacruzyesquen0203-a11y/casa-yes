@@ -137,11 +137,19 @@ p { margin: 0 0 1em; }
 }
 .icono-boton:hover { background: var(--plata); }
 .icono-boton svg { width: 24px; height: 24px; }
+/* Carrito con texto: la bolsa y la palabra «Carrito» en una píldora */
+.enlace-carrito {
+  width: auto; gap: .45rem; padding: 0 1rem 0 .7rem; border-radius: 999px;
+  font-size: .95rem; font-weight: 500; letter-spacing: .01em;
+}
+.enlace-carrito svg { flex-shrink: 0; }
+@media (max-width: 359px) {   /* móviles muy estrechos: solo la bolsa y el número */
+  .enlace-carrito { padding: 0 .55rem; }
+  .enlace-carrito__texto { display: none; }
+}
 .contador-carrito {
-  position: absolute; top: 2px; right: -5px;
   min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
   background: var(--oro-texto); color: var(--blanco);
-  box-shadow: 0 0 0 2px var(--blanco); /* aro blanco: separa el número del asa de la bolsa */
   font-size: .7rem; font-weight: 600; line-height: 19px; text-align: center;
 }
 
@@ -431,12 +439,12 @@ body {
 }
 .filtro:hover { border-color: #C9A15F; }
 .filtro.activo { background: var(--grad-oro); border-color: #B8904F; box-shadow: var(--brillo-oro); }
-.ordenar { display: flex; align-items: center; gap: .5rem; font-size: .92rem; }
+.ordenar { display: flex; align-items: center; gap: .5rem; font-size: .92rem; min-width: 0; max-width: 100%; }
 select, input[type="text"] {
   min-height: 44px; padding: .55rem .8rem; border: 1px solid #CFCBC3; border-radius: 10px;
   font: 400 1rem var(--texto); background: #fff; color: var(--tinta); width: 100%;
 }
-.ordenar select { width: auto; }
+.ordenar select { width: auto; min-width: 0; max-width: 100%; }
 .resultado { font-size: .9rem; color: var(--gris-texto); margin: 0 0 1rem; }
 .tarjeta.resaltado { border-color: #C9A15F; box-shadow: var(--brillo-oro); }
 
