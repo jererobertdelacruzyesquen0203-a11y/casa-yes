@@ -27,6 +27,7 @@ const PRODUCTOS = [
     imagen: "fotos/collar-con-nombre.webp",
     alt: "Collar fino de plata con colgante de dos aros sobre fondo blanco",
     url: "tienda/#collar-con-nombre",
+    grabado: { etiqueta: "Nombre para el collar", ayuda: "Hasta 12 letras. Ejemplo: Lucía", max: 12 },
     masVendido: true,
     etiqueta: ""
   },
@@ -39,6 +40,7 @@ const PRODUCTOS = [
     imagen: "fotos/pulsera-nuestra-fecha.webp",
     alt: "Muñeca con una pulsera fina de plata con un detalle redondo brillante",
     url: "tienda/#pulsera-nuestra-fecha",
+    grabado: { etiqueta: "Fecha o coordenadas", ayuda: "Hasta 24 caracteres. Ejemplo: 14.02.2025", max: 24 },
     masVendido: true,
     etiqueta: ""
   },
@@ -63,6 +65,7 @@ const PRODUCTOS = [
     imagen: "fotos/alianzas-grabadas.webp",
     alt: "Dos alianzas de plata sobre fondo blanco",
     url: "tienda/#alianzas-grabadas",
+    grabado: { etiqueta: "Nombres o fecha de las alianzas", ayuda: "Hasta 20 caracteres. Ejemplo: Ana & Luis · 2026", max: 20 },
     masVendido: false,
     etiqueta: ""
   },
@@ -75,6 +78,7 @@ const PRODUCTOS = [
     imagen: "fotos/gemelos-personalizados.webp",
     alt: "Gemelos de plata en su caja metálica",
     url: "tienda/#gemelos-personalizados",
+    grabado: { etiqueta: "Iniciales de los gemelos", ayuda: "Hasta 5 caracteres. Ejemplo: J.R.", max: 5 },
     masVendido: false,
     etiqueta: ""
   }
