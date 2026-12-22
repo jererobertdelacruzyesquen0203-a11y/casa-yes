@@ -138,10 +138,11 @@ p { margin: 0 0 1em; }
 .icono-boton:hover { background: var(--plata); }
 .icono-boton svg { width: 24px; height: 24px; }
 .contador-carrito {
-  position: absolute; top: 4px; right: 2px;
-  min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  position: absolute; top: 2px; right: -5px;
+  min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
   background: var(--oro-texto); color: var(--blanco);
-  font-size: .72rem; font-weight: 600; line-height: 20px; text-align: center;
+  box-shadow: 0 0 0 2px var(--blanco); /* aro blanco: separa el número del asa de la bolsa */
+  font-size: .7rem; font-weight: 600; line-height: 19px; text-align: center;
 }
 
 /* ---------- 6. Héroe (primera pantalla) ---------- */
