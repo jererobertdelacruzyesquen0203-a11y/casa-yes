@@ -591,3 +591,57 @@ textarea { resize: vertical; }
   .visor-3d.listo { aspect-ratio: auto; height: min(46vh, 380px); }
   .visor-3d.listo .visor-3d__foto { object-fit: contain; }
 }
+
+/* ---------- Botón charro: «Así nace» (vista despiezada 3D con el scroll) ---------- */
+/* Versión fija (sin JavaScript, sin WebGL o con «reducir movimiento»): imagen + todos los pasos */
+.montaje__rejilla { display: grid; gap: 2rem; align-items: center; }
+.montaje__visor {
+  position: relative; aspect-ratio: 1 / 1; border-radius: 28px; overflow: hidden; border: 1px solid #E6E3DC;
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F6F3EE 55%, #E8E3DA 100%);
+}
+.montaje__poster { width: 100%; height: 100%; object-fit: contain; transition: opacity .6s ease-out; }
+.montaje__visor canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s ease-out; }
+.montaje--listo .montaje__visor canvas { opacity: 1; }
+.montaje--listo .montaje__poster { opacity: 0; }
+.montaje__pasos { list-style: none; padding: 0; margin: 1.4rem 0 1.6rem; display: grid; gap: .9rem; }
+.montaje__pasos h3 { font: 700 1.35rem var(--titulos); margin: 0 0 .15rem; display: flex; align-items: center; gap: .55rem; }
+.montaje__pasos h3 span {
+  display: inline-grid; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: 50%;
+  font: 700 .8rem var(--texto); color: #4A3718; background: var(--grad-oro);
+}
+.montaje__pasos p { margin: 0; color: var(--gris-texto); max-width: 46ch; }
+.montaje__saltar { align-self: center; font-size: .92rem; color: var(--tinta); text-underline-offset: .2em; }
+.montaje:not(.montaje--3d) :is(.montaje__saltar, .montaje__solo3d) { display: none; }
+.montaje__barra { display: none; }
+
+/* Versión 3D: la sección es alta y la escena se queda fija mientras se hace scroll */
+.montaje--3d { height: 440svh; padding-block: 0; }
+.montaje--3d .montaje__escena { position: sticky; top: 68px; height: calc(100svh - 68px); display: grid; align-items: center; overflow: hidden; }
+.montaje--3d .montaje__pasos li { opacity: .38; transition: opacity .35s ease-out; }
+.montaje--3d .montaje__pasos li[aria-current="step"] { opacity: 1; }
+.montaje--3d .montaje__pasos li:not([aria-current]) p { display: none; }
+.montaje--3d .montaje__barra {
+  display: block; position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1rem; height: 3px;
+  border-radius: 3px; background: rgba(160, 124, 69, .18); overflow: hidden;
+}
+.montaje--3d .montaje__barra span {
+  display: block; height: 100%; background: linear-gradient(90deg, #DDBD80, #A07C45);
+  transform-origin: left; transform: scaleX(0);
+}
+@media (max-width: 1023px) {
+  .montaje--3d .montaje__escena { align-items: start; padding-bottom: 84px; }   /* hueco para la barra fija del móvil */
+  .montaje--3d .montaje__rejilla { gap: .9rem; padding-top: .9rem; }
+  .montaje--3d .montaje__visor { order: -1; aspect-ratio: auto; height: min(46svh, 420px); }
+  .montaje--3d .montaje__texto .antetitulo { display: none; }
+  .montaje--3d .montaje__texto h2 { font-size: 1.75rem; margin: 0; }
+  .montaje--3d .montaje__pasos { margin: .5rem 0 .8rem; min-height: 5.6rem; align-content: start; }
+  /* En el móvil solo se ve el paso actual (los demás siguen ahí para el lector de pantalla) */
+  .montaje--3d .montaje__pasos li:not([aria-current]) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+}
+@media (min-width: 1024px) {
+  .montaje__rejilla { grid-template-columns: 5fr 7fr; gap: 3.5rem; }
+  .montaje--3d .montaje__visor { aspect-ratio: auto; height: min(calc(100svh - 68px - 4rem), 720px); }
+  .montaje--3d .montaje__pasos { gap: .55rem; }
+}
